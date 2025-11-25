@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+
+    <declare-styleable name="RatioImageView">
+        <attr name="is_circle" format="boolean">
+        </attr>
+        <attr name="radius" format="dimension">
+        </attr>
+        <attr name="ratio" format="float">
+        </attr>
+    </declare-styleable>
+</resources>

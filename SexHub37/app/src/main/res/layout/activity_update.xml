@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@color/white"
+        android:gravity="center"
+        android:text=""
+        android:textColor="#ff4400"
+        android:textSize="28sp" />
+
+    <TextView
+        android:id="@+id/tv_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:autoLink="all"
+        android:background="@color/white"
+        android:lineSpacingExtra="@dimen/view_margin_normal"
+        android:padding="@dimen/view_margin_large"
+        android:textColor="@color/basic_secondary_text"
+        android:textColorLink="@color/kmColorAccent"
+        android:textSize="@dimen/text_title" />
+</LinearLayout>

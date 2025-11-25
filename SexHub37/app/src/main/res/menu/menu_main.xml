@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/navigation_collect"
+        android:icon="@mipmap/ic_km_like_white"
+        android:title="收藏视频"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/navigation_down"
+        android:icon="@mipmap/ic_download_white_nor"
+        android:title="下载中心"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/navigation_question"
+        android:icon="@drawable/ic_help_black_24dp"
+        android:title="常见问题"
+        app:showAsAction="collapseActionView" />
+</menu>

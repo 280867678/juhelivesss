@@ -1,0 +1,70 @@
+package com.sex.comment.base.viewmodel;
+
+
+//import android.p000os.util.pg0;
+//import android.p000os.util.pj0;
+//import android.p000os.util.qg0;
+//import android.p000os.util.xk0;
+//import android.p000os.util.yk0;
+import android.text.TextUtils;
+
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+//import com.kunminx.architecture.p007ui.callback.UnPeekLiveData;
+
+/* loaded from: classes.dex */
+public class BaseViewModel extends ViewModel {
+    private Map<String, MutableLiveData> maps;
+
+    /**
+     * 构造函数（在ViewModelProvider里通过class.newInstance创建实例）
+     */
+    public BaseViewModel() {
+        maps = new ConcurrentHashMap<>();  //初始化集合(线程安全)
+    }
+
+    /**
+     * 通过指定的数据实体类获取对应的 LiveData 类
+     */
+    protected <T> MutableLiveData<T> get(Class<T> clazz) {
+        return get(null, clazz);
+    }
+
+    /**
+     * 通过指定的key或者数据实体类获取对应的 LiveData 类
+     */
+    protected <T> MutableLiveData<T> get(String key, Class<T> clazz) {
+        String keyName;
+        if (TextUtils.isEmpty(key)) {
+            keyName = clazz.getCanonicalName();
+        } else {
+            keyName = key;
+        }
+        MutableLiveData<T> mutableLiveData = maps.get(keyName);
+        // 判断集合是否已经存在 LiveData 对象，若存在就返回
+        if (mutableLiveData != null) {
+            return mutableLiveData;
+        }
+        // 如果 Map 集合中没有对应实体类的 LiveData 对象，就创建并添加至集合中
+        mutableLiveData = new MutableLiveData<>();
+        assert keyName != null;
+        maps.put(keyName, mutableLiveData);
+        return mutableLiveData;
+    }
+
+    /**
+     * 在对应的FragmentActivity销毁之后调用
+     */
+    @SuppressWarnings("unchecked")
+    @Override
+    protected void onCleared() {
+        super.onCleared();
+        if (maps != null) {
+            maps.clear();
+        }
+    }
+}
+
